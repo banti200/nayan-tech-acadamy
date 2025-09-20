@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nayan Tech Academy Admissions 2024</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+    }
+    header {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      margin: 0 0 5px;
+      font-size: 28px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+    }
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 15px;
+    }
+    .features li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .features li::before {
+      content: "➜";
+      color: #2563eb;
+      margin-right: 6px;
+    }
+    .seats {
+      font-weight: bold;
+      color: #dc2626;
+      margin-bottom: 10px;
+    }
+    .progress {
+      background: #e5e7eb;
+      height: 8px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #2563eb;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #15803d;
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: flex-start; /* modal starts from top */
+      padding: 20px;
+      z-index: 1000;
+      overflow-y: auto; /* scroll inside modal */
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      margin: 40px auto; /* space when scrolling */
+    }
+    .close-btn {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      color: gray;
+    }
+    .alert {
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+    form label {
+      display: block;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+    }
+    .success {
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 15px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    /* Lock body scroll when modal open */
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nayan Tech Academy Admissions 2024</h1>
+    <p>Limited seats available. Apply now!</p>
+  </header>
+
+  <main class="container" id="courses"></main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>Course Registration</h2>
+      <div class="alert">
+        <strong>Eligibility Requirements:</strong>
+        <ul>
+          <li>Must be a BCA student</li>
+          <li>Minimum 60% marks in entrance exam</li>
+          <li>Valid college ID proof</li>
+          <li>Limited to 60 seats per course</li>
+        </ul>
+      </div>
+      <form id="applicationForm">
+        <input type="hidden" id="courseName">
+        <label>Full Name *</label>
+        <input type="text" required>
+
+        <label>Email Address *</label>
+        <input type="email" required>
+
+        <label>Phone Number *</label>
+        <input type="tel" pattern="[0-9]{10}" required>
+
+        <label>College Name *</label>
+        <input type="text" required>
+
+        <label>Entrance Exam Score (%) *</label>
+        <input type="number" id="marks" min="0" max="100" required>
+        <p id="marksWarning" style="color:red; font-size: 12px; display:none;">Minimum 60% marks required</p>
+
+        <label>Current BCA Semester *</label>
+        <select required>
+          <option value="">Select semester</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+          <option>Semester 3</option>
+          <option>Semester 4</option>
+          <option>Semester 5</option>
+          <option>Semester 6</option>
+        </select>
+
+        <label>College ID Proof *</label>
+        <input type="file" accept="image/*,.pdf" required>
+
+        <button type="submit">Submit Application</button>
+      </form>
+      <div class="success" id="successMsg" style="display:none;">
+        ✅ Your application has been successfully submitted! We will contact you soon.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const courses = {
+      frontend: {
+        title: "Frontend Development",
+        description: "Master modern frontend technologies and frameworks",
+        features: ["HTML5, CSS3 & JavaScript", "React & Vue.js", "Responsive Design", "UI/UX Principles"],
+        seats: 60,
+        applied: 0
+      },
+      backend: {
+        title: "Backend Development",
+        description: "Build robust and scalable server-side applications",
+        features: ["Node.js & Express", "Database Design", "API Development", "Server Management"],
+        seats: 60,
+        applied: 0
+      },
+      fullstack: {
+        title: "Fullstack Development",
+        description: "Complete development stack with Python & Java",
+        features: ["Python & Django", "Java & Spring Boot", "Full Stack Integration", "Cloud Deployment"],
+        seats: 60,
+        applied: 0
+      }
+    };
+
+    const container = document.getElementById("courses");
+    const modal = document.getElementById("modal");
+    const form = document.getElementById("applicationForm");
+    const successMsg = document.getElementById("successMsg");
+    const courseNameField = document.getElementById("courseName");
+    const marksInput = document.getElementById("marks");
+    const marksWarning = document.getElementById("marksWarning");
+    let selectedCourse = null;
+
+    function renderCourses() {
+      container.innerHTML = "";
+      Object.keys(courses).forEach(key => {
+        const course = courses[key];
+        const available = course.seats - course.applied;
+        const progress = (course.applied / course.seats) * 100;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h2>${course.title}</h2>
+          <p>${course.description}</p>
+          <ul class="features">${course.features.map(f => `<li>${f}</li>`).join("")}</ul>
+          <div class="seats">Available Seats: ${available}</div>
+          <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+          <button ${available === 0 ? "disabled" : ""} onclick="applyCourse('${key}')">Apply Now</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function applyCourse(key) {
+      selectedCourse = key;
+      courseNameField.value = key;
+      form.reset();
+      successMsg.style.display = "none";
+      marksWarning.style.display = "none";
+      modal.classList.add("active");
+      document.body.classList.add("modal-open"); // lock background scroll
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      document.body.classList.remove("modal-open"); // unlock background scroll
+    }
+
+    marksInput.addEventListener("input", () => {
+      if (marksInput.value !== "" && Number(marksInput.value) < 60) {
+        marksWarning.style.display = "block";
+      } else {
+        marksWarning.style.display = "none";
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const marks = Number(marksInput.value);
+      if (marks < 60) {
+        alert("You must have minimum 60% marks in entrance exam to be eligible.");
+        return;
+      }
+      courses[selectedCourse].applied++;
+      renderCourses();
+      form.style.display = "none";
+      successMsg.style.display = "block";
+      setTimeout(() => {
+        form.style.display = "block";
+        closeModal();
+      }, 3000);
+    });
+
+    renderCourses();
+  </script>
+
+</body>
+</html>
